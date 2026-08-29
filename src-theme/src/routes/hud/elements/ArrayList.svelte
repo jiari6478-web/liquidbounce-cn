@@ -59,14 +59,14 @@
 </script>
 
 <div class="arraylist">
-    {#each enabledModules as {name, tag} (name)}
+    {#each enabledModules as {name, localizedName, tag} (name)}
         <div
                 class="module"
                 style={cSettings.itemAlignment === "Left" ? "margin-right: auto;" : "margin-left: auto;"}
                 animate:flip={{ duration: 200 }}
                 transition:fly={{ x: 50, duration: 200 }}
         >
-            {$spaceSeperatedNames ? convertToSpacedString(name) : name}
+            {localizedName || ($spaceSeperatedNames ? convertToSpacedString(name) : name)}
             {#if tag && cSettings.showTags}
                 <span class="tag"> {tag}</span>
             {/if}

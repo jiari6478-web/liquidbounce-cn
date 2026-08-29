@@ -15,6 +15,7 @@
     import {scaleFactor} from "./clickgui_store";
 
     export let name: string;
+    export let localizedName: string = "";
     export let enabled: boolean;
     export let description: string;
     export let aliases: string[];
@@ -121,7 +122,7 @@
             class:enabled
             class:highlight={name === $highlightModuleName}
     >
-        {$spaceSeperatedNames ? convertToSpacedString(name) : name}
+        {localizedName || ($spaceSeperatedNames ? convertToSpacedString(name) : name)}
 
         {#if hasSettings}
             <button

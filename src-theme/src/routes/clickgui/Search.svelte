@@ -30,6 +30,7 @@
     $: searchableModules = modules.map(m => ({
         raw: m,
         lowerName: m.name.toLowerCase(),
+        lowerLocalizedName: (m.localizedName || '').toLowerCase(),
         lowerAliases: m.aliases.map(a => a.toLowerCase()),
     }));
 
@@ -51,8 +52,9 @@
 
         const pureQuery = query.toLowerCase().replaceAll(" ", "");
 
-        filteredModules = searchableModules.filter(({ raw, lowerName, lowerAliases }) => {
+        filteredModules = searchableModules.filter(({ raw, lowerName, lowerLocalizedName, lowerAliases }) => {
             return lowerName.includes(pureQuery)
+                || lowerLocalizedName.includes(pureQuery)
                 || lowerAliases.some(a => a.includes(pureQuery));
         }).map(it => it.raw);
     }
@@ -184,7 +186,7 @@
     {#if query}
         <div class="results">
             {#if filteredModules.length > 0}
-                {#each filteredModules as {name, enabled, aliases}, index (name)}
+                {#each filteredModules as {name, localizedName, enabled, aliases}, index (name)}
                     <!-- svelte-ignore a11y-click-events-have-key-events -->
                     <!-- svelte-ignore a11y-no-static-element-interactions -->
                     <div
@@ -196,7 +198,7 @@
                             bind:this={resultElements[index]}
                     >
                         <div class="module-name">
-                            {$spaceSeperatedNames ? convertToSpacedString(name) : name}
+                            {localizedName || ($spaceSeperatedNames ? convertToSpacedString(name) : name)}
                         </div>
                         <div class="aliases">
                             {#if aliases.length > 0}

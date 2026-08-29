@@ -43,12 +43,16 @@ import net.ccbluex.liquidbounce.features.module.ModuleManager
 import net.ccbluex.liquidbounce.features.module.ModuleManager.modulesConfig
 import net.ccbluex.liquidbounce.integration.interop.badRequest
 import net.ccbluex.liquidbounce.integration.interop.forbidden
+import net.ccbluex.liquidbounce.lang.translation
 import net.ccbluex.liquidbounce.utils.client.logger
 import net.ccbluex.liquidbounce.utils.kotlin.Minecraft
 import org.apache.commons.io.input.CharSequenceReader
 
 private fun ClientModule.toJsonObject() = JsonObject().apply {
     addProperty("name", name)
+    addProperty("localizedName", translation("$baseKey.name").string.let { translated ->
+        if (translated == "$baseKey.name") name else translated
+    })
     addProperty("category", category.tag)
     add("keyBind", interopGson.toJsonTree(bind))
     addProperty("enabled", enabled)

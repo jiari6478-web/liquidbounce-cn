@@ -19,6 +19,7 @@ export interface Metadata {
 
 export interface Module {
     name: string;
+    localizedName: string;
     category: string;
     keyBind: InputBind;
     enabled: boolean;

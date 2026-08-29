@@ -216,7 +216,7 @@
             bind:this={modulesElement}
     >
         {#each modules as {name, enabled, description, aliases} (name)}
-            <Module {name} {enabled} {description} {aliases}/>
+            <Module {name} localizedName={module.localizedName ?? name} {enabled} {description} {aliases}/>
         {/each}
     </div>
 </div>

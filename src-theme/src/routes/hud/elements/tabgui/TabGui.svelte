@@ -102,8 +102,8 @@
 
     {#if renderedModules.length > 0}
         <div class="modules" transition:fly={{ x: -10, duration: 200 }} style="height: {categoriesElement.offsetHeight}px">
-            {#each renderedModules as { name, enabled }, index}
-                <Module {name} {enabled} selected={selectedModuleIndex === index} />
+            {#each renderedModules as { name, localizedName, enabled }, index}
+                <Module {name} {localizedName} {enabled} selected={selectedModuleIndex === index} />
             {/each}
         </div>
     {/if}
